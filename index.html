@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <title>AI WITH DARSH | MANU</title>
+
   <link rel="stylesheet" href="style.css" />
 
   <style>
@@ -44,15 +46,6 @@
       max-width: 800px;
     }
 
-    .cursor {
-      display: inline-block;
-      animation: blink .7s infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
     #intro-status {
       margin-top: 25px;
       color: white;
@@ -72,25 +65,165 @@
       font-family: Consolas, monospace;
     }
 
+    /* BEST FRIEND MESSAGE */
+
+    #friendship-message {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      width: calc(100% - 32px);
+      max-width: 550px;
+      max-height: 42vh;
+      overflow-y: auto;
+      box-sizing: border-box;
+      padding: 22px;
+      text-align: center;
+      background: rgba(2, 6, 4, 0.94);
+      color: white;
+      border: 1px solid rgba(0, 255, 117, 0.7);
+      border-radius: 18px;
+      box-shadow: 0 0 25px rgba(0, 255, 117, 0.15);
+      font-family: Georgia, serif;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 2s ease, transform 2s ease;
+      z-index: 100;
+    }
+
+    #friendship-message.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #friendship-message h2 {
+      color: #ffffff;
+      font-size: 19px;
+      letter-spacing: 3px;
+      margin: 0 0 10px;
+    }
+
+    #friendship-message h1 {
+      color: #ffb6cf;
+      font-size: 30px;
+      letter-spacing: 4px;
+      margin: 8px 0 18px;
+    }
+
+    #friendship-message p {
+      line-height: 1.7;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+
+    #friendship-message .special-line {
+      color: #ffcfdf;
+      font-style: italic;
+    }
+
+    #friendship-message .ending {
+      color: #ffb6cf;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    #friendship-message .signature {
+      color: #aab8c5;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
     @media(max-width:600px) {
-      #darsh-intro { padding: 20px; }
-      #terminal { font-size: 11px; }
-      .intro-brand { font-size: 19px; }
+      #darsh-intro {
+        padding: 20px;
+      }
+
+      #terminal {
+        font-size: 11px;
+      }
+
+      .intro-brand {
+        font-size: 19px;
+      }
+
+      #friendship-message {
+        bottom: 12px;
+        padding: 17px;
+        max-height: 48vh;
+      }
+
+      #friendship-message h1 {
+        font-size: 25px;
+      }
+
+      #friendship-message p {
+        font-size: 13px;
+        line-height: 1.55;
+      }
     }
   </style>
 </head>
 
 <body>
 
+  <!-- HACKER INTRO -->
+
   <div id="darsh-intro">
     <div class="intro-brand">AI WITH DARSH</div>
+
     <div id="terminal"></div>
-    <div id="intro-status">INITIALIZING SYSTEM...</div>
-    <button id="skip-intro">SKIP INTRO →</button>
+
+    <div id="intro-status">
+      INITIALIZING SYSTEM...
+    </div>
+
+    <button id="skip-intro">
+      SKIP INTRO →
+    </button>
   </div>
 
-  <canvas id="portrait"
-    aria-label="An animated ASCII portrait"></canvas>
+  <!-- ORIGINAL ASCII PORTRAIT -->
+
+  <canvas
+    id="portrait"
+    aria-label="An animated ASCII portrait">
+  </canvas>
+
+  <!-- BEST FRIEND MESSAGE -->
+
+  <div id="friendship-message">
+
+    <h2>FOR MY BEST FRIEND ❤️</h2>
+
+    <h1>MANU ✨</h1>
+
+    <p class="special-line">
+      A little effort from me, just to bring a smile
+      to your face, my best friend. ❤️
+    </p>
+
+    <p>
+      You're not just my best friend, you're my soul friend.
+      A beautiful part of my life that I'll always be grateful for.
+    </p>
+
+    <p>
+      Distance may keep us apart, but nothing can change
+      our friendship. Even though we've never met,
+      you've become someone truly special to me.
+    </p>
+
+    <p class="ending">
+      Forever my best friend. ♾️❤️
+    </p>
+
+    <p class="signature">
+      — DARSH
+    </p>
+
+  </div>
 
   <div id="welcome" hidden>
     <h1>Animated ASCII Portrait</h1>
@@ -99,24 +232,32 @@
       <br />
       Your photo stays on your computer: nothing is uploaded.
     </p>
+
     <label class="button">
       Choose a photo
       <input id="picker" type="file" accept="image/*" hidden />
     </label>
+
     <p class="small">or drop one anywhere on this page</p>
   </div>
 
   <div id="toast" hidden></div>
 
+  <!-- ORIGINAL SCRIPTS: DO NOT REMOVE -->
+
   <script src="portrait.js"></script>
-  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="my-portrait.js"></script>
   <script src="animated-ascii.js"></script>
+
+  <!-- INTRO ANIMATION -->
 
   <script>
     const intro = document.getElementById("darsh-intro");
     const terminal = document.getElementById("terminal");
     const status = document.getElementById("intro-status");
     const canvas = document.getElementById("portrait");
+    const friendshipMessage =
+      document.getElementById("friendship-message");
 
     const lines = [
       "> AI WITH DARSH SYSTEM BOOTING...",
@@ -138,9 +279,11 @@
 
     function finishIntro() {
       if (finished) return;
+
       finished = true;
 
       status.textContent = "PORTRAIT REVEAL STARTING...";
+
       intro.classList.add("fade");
 
       canvas.style.opacity = "0";
@@ -148,7 +291,14 @@
 
       setTimeout(() => {
         intro.remove();
+
         canvas.style.opacity = "1";
+
+        // Show friendship message after portrait reveal
+        setTimeout(() => {
+          friendshipMessage.classList.add("show");
+        }, 3500);
+
       }, 1500);
     }
 
@@ -164,17 +314,23 @@
 
       if (charIndex < currentLine.length) {
         terminal.textContent += currentLine.charAt(charIndex);
+
         charIndex++;
+
         setTimeout(typeCode, 25);
+
       } else {
         terminal.textContent += "\n";
+
         lineIndex++;
         charIndex = 0;
+
         setTimeout(typeCode, 280);
       }
     }
 
-    document.getElementById("skip-intro")
+    document
+      .getElementById("skip-intro")
       .addEventListener("click", finishIntro);
 
     setTimeout(typeCode, 700);
