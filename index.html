@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI WITH DARSH | MANU</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    #darsh-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #020604;
+      color: #00ff75;
+      font-family: Consolas, monospace;
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 1.5s ease;
+    }
+
+    #darsh-intro.fade {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-brand {
+      color: #eafff0;
+      font-size: 24px;
+      letter-spacing: 5px;
+      margin-bottom: 25px;
+      text-shadow: 0 0 15px #00ff75;
+    }
+
+    #terminal {
+      font-size: 14px;
+      line-height: 1.9;
+      white-space: pre-wrap;
+      text-shadow: 0 0 8px #00ff75;
+      max-width: 800px;
+    }
+
+    .cursor {
+      display: inline-block;
+      animation: blink .7s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    #intro-status {
+      margin-top: 25px;
+      color: white;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    #skip-intro {
+      position: absolute;
+      bottom: 25px;
+      right: 25px;
+      background: transparent;
+      color: #00ff75;
+      border: 1px solid #00ff75;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-family: Consolas, monospace;
+    }
+
+    @media(max-width:600px) {
+      #darsh-intro { padding: 20px; }
+      #terminal { font-size: 11px; }
+      .intro-brand { font-size: 19px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="darsh-intro">
+    <div class="intro-brand">AI WITH DARSH</div>
+    <div id="terminal"></div>
+    <div id="intro-status">INITIALIZING SYSTEM...</div>
+    <button id="skip-intro">SKIP INTRO →</button>
+  </div>
+
+  <canvas id="portrait"
+    aria-label="An animated ASCII portrait"></canvas>
+
+  <div id="welcome" hidden>
+    <h1>Animated ASCII Portrait</h1>
+    <p>
+      Turn any photo into a living, breathing portrait made of characters.
+      <br />
+      Your photo stays on your computer: nothing is uploaded.
+    </p>
+    <label class="button">
+      Choose a photo
+      <input id="picker" type="file" accept="image/*" hidden />
+    </label>
+    <p class="small">or drop one anywhere on this page</p>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="portrait.js"></script>
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+
+  <script>
+    const intro = document.getElementById("darsh-intro");
+    const terminal = document.getElementById("terminal");
+    const status = document.getElementById("intro-status");
+    const canvas = document.getElementById("portrait");
+
+    const lines = [
+      "> AI WITH DARSH SYSTEM BOOTING...",
+      "> Establishing secure connection...",
+      "> Loading portrait engine...",
+      "> Initializing ASCII character matrix...",
+      "> Scanning visual memories...",
+      "> Processing subject: MANU",
+      "> Building digital portrait...",
+      "> Rendering pixels into characters...",
+      "> Preparing special surprise...",
+      "> ACCESS GRANTED",
+      "> WELCOME, MANU ❤️"
+    ];
+
+    let lineIndex = 0;
+    let charIndex = 0;
+    let finished = false;
+
+    function finishIntro() {
+      if (finished) return;
+      finished = true;
+
+      status.textContent = "PORTRAIT REVEAL STARTING...";
+      intro.classList.add("fade");
+
+      canvas.style.opacity = "0";
+      canvas.style.transition = "opacity 2s ease";
+
+      setTimeout(() => {
+        intro.remove();
+        canvas.style.opacity = "1";
+      }, 1500);
+    }
+
+    function typeCode() {
+      if (finished) return;
+
+      if (lineIndex >= lines.length) {
+        setTimeout(finishIntro, 1400);
+        return;
+      }
+
+      const currentLine = lines[lineIndex];
+
+      if (charIndex < currentLine.length) {
+        terminal.textContent += currentLine.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeCode, 25);
+      } else {
+        terminal.textContent += "\n";
+        lineIndex++;
+        charIndex = 0;
+        setTimeout(typeCode, 280);
+      }
+    }
+
+    document.getElementById("skip-intro")
+      .addEventListener("click", finishIntro);
+
+    setTimeout(typeCode, 700);
+  </script>
+
+</body>
+</html>
